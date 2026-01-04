@@ -12,12 +12,15 @@ struct ContentView: View {
   
   let inputUnits = ["feet", "miles"]
   let outputUnits = ["kilometers", "meters"]
+  
   @State private var selectedUnit: String = "miles"
   @State private var outputUnit: String = "kilometers"
+  
   var convertedValue: Double {
     let feet = Measurement(value: input, unit: UnitLength.feet)
     let miles = Measurement(value: input, unit: UnitLength.miles)
     var result: Double = 0.0
+    
     switch selectedUnit {
     case "miles":
       if outputUnit == "kilometers" {
